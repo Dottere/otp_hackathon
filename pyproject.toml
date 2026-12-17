@@ -8,11 +8,11 @@ authors = [
     { name = "Vadász Zsolt", email = "zsolt_vadasz@protonmail.com"},
     { name = "Tran Duy Dat", email = ""}
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
-otp-hackathon = "otp_hackathon:main"
+otp-hackathon = "otp_hackathon.__main__:main"
 
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
