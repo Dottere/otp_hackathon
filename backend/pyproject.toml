@@ -2,7 +2,6 @@
 name = "otp-hackathon"
 version = "0.1.0"
 description = "Ez a projekt az OTP 2026 IT Hackathon Gemini backend-hez tartozó projektbeadása"
-readme = "README.md"
 authors = [
     { name = "Balogh Tamás", email = "balogh.t.1333@gmail.com" },
     { name = "Vadász Zsolt", email = "zsolt_vadasz@protonmail.com"},
