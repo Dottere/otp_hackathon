@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hackathon_backend
+    ports: 
+      - 6969:6969
+    env_file: 
+      - .env
+    restart: unless-stopped
+  
+  #frontend:
+  #  build:
+  #    context: ./frontend
+  #    dockerfile: Dockerfile
+  #  container_name: hackathon_frontend
+  #  ports: 
+  #    - 9999:9999
+  #  depends_on: 
+  #    - backend
+  #  restart: unless_stopped
