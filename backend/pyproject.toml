@@ -5,7 +5,7 @@ description = "Ez a projekt az OTP 2026 IT Hackathon Gemini backend-hez tartozó
 authors = [
     { name = "Balogh Tamás", email = "balogh.t.1333@gmail.com" },
     { name = "Vadász Zsolt", email = "zsolt_vadasz@protonmail.com"},
-    { name = "Tran Duy Dat", email = ""}
+    { name = "Tran Duy Dat", email = "dtranduy2@gmail.com"}
 ]
 requires-python = ">=3.14"
 dependencies = []
