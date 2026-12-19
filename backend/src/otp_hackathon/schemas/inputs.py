@@ -5,8 +5,8 @@ class TeamConstraints(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     roles: dict[str, StrictInt] = Field(
-        min_length=1,
-        description="Role groups and how many developers belong to said groups (e.g.: {'backend': 2, 'frontend': 1})",
+        default_factory=dict,
+        description="Optional role counts (empty = automatic 1 person per role detected by WBS)",
     )
     hours_per_day: float = Field(
         default=6.0,
@@ -52,7 +52,10 @@ class ProjectInput(BaseModel):
         max_length=20_000,
         description="Raw project specification provided by the user",
     )
-    team: TeamConstraints
+    team: TeamConstraints = Field(
+        default_factory=TeamConstraints,
+        description="Optional team constraints (defaults to 1 person per role, 6h/day)",
+    )
     seed: int | None = Field(
         default=None,
         ge=0,
