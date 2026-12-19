@@ -1,6 +1,8 @@
 from uuid import uuid4
 
 import pytest
+from pydantic import ValidationError
+
 from otp_hackathon.schemas import (
     AmbiguityAxis,
     AmbiguityScores,
@@ -20,7 +22,6 @@ from otp_hackathon.schemas import (
     VoiQuestion,
     WBSModel,
 )
-from pydantic import ValidationError
 
 
 def test_project_input_normalizes_roles():

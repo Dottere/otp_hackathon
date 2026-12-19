@@ -53,7 +53,7 @@ class PertEstimate(BaseModel):
     )
 
     @model_validator(mode="after")
-    def validate_pert_order(self) -> "PertEstimate":
+    def validate_pert_order(self) -> PertEstimate:
         if not (self.optimistic <= self.most_likely <= self.pessimistic):
             raise ValueError(
                 f"Invalid PERT ordering: expected O <= M <= P, got "
@@ -125,7 +125,7 @@ class CalibratedWBS(BaseModel):
     critic_summary: str | None = Field(default=None, max_length=1000)
 
     @model_validator(mode="after")
-    def validate_task_graph_integrity(self) -> "CalibratedWBS":
+    def validate_task_graph_integrity(self) -> CalibratedWBS:
         ids = [t.id for t in self.tasks]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate task IDs detected in CalibratedWBS.")
