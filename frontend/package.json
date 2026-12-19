@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 9999",
     "build": "vite build",
+    "lint": "eslint .",
     "preview": "vite preview --host 0.0.0.0 --port 9999"
   },
   "dependencies": {
@@ -14,6 +15,9 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
     "@vitejs/plugin-vue": "^5.2.3",
+    "eslint": "^9.39.5",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
     "tailwindcss": "^4.1.0",
     "vite": "^6.2.0"
   }
