@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from typing import Self
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -31,7 +32,7 @@ class ScheduledTask(BaseModel):
     )
 
     @model_validator(mode="after")
-    def validate_time_bounds(self) -> ScheduledTask:
+    def validate_time_bounds(self) -> Self:
         if self.end_h < self.start_h:
             raise ValueError(
                 f"Task '{self.task_id}' has end_h ({self.end_h}) < start_h ({self.start_h})."
@@ -56,7 +57,7 @@ class HistogramBins(BaseModel):
     counts: list[int] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def validate_bins(self) -> HistogramBins:
+    def validate_bins(self) -> Self:
         if len(self.bin_edges) != len(self.counts) + 1:
             raise ValueError(
                 f"Expected len(bin_edges) == len(counts) + 1, got "
@@ -90,7 +91,7 @@ class EffortSummary(BaseModel):
     histogram: HistogramBins | None = Field(default=None)
 
     @model_validator(mode="after")
-    def validate_monotonic_quantiles(self) -> EffortSummary:
+    def validate_monotonic_quantiles(self) -> Self:
         if not (
             self.abs_min_hours
             <= self.p10_hours
@@ -122,7 +123,7 @@ class MakespanSummary(BaseModel):
     histogram: HistogramBins | None = Field(default=None)
 
     @model_validator(mode="after")
-    def validate_monotonic_makespan(self) -> MakespanSummary:
+    def validate_monotonic_makespan(self) -> Self:
         if not (self.p10_hours <= self.p50_hours <= self.p90_hours):
             raise ValueError("MakespanSummary must satisfy p10 <= p50 <= p90.")
         if self.working_days_p90 < self.working_days_p50:
@@ -183,7 +184,7 @@ class EstimationResult(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     @model_validator(mode="after")
-    def validate_schedule_matches_tasks(self) -> EstimationResult:
+    def validate_schedule_matches_tasks(self) -> Self:
         task_ids = {t.id for t in self.tasks}
         sched_ids = [s.task_id for s in self.schedule]
         if len(sched_ids) != len(set(sched_ids)):

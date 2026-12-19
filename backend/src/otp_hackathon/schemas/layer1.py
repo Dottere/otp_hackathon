@@ -1,5 +1,5 @@
 from enum import StrEnum
-from typing import Literal
+from typing import Literal, Self
 
 from pydantic import (
     BaseModel,
@@ -148,7 +148,7 @@ class RawTaskNode(BaseModel):
         return list(dict.fromkeys(v))
 
     @model_validator(mode="after")
-    def forbid_self_dependency(self) -> RawTaskNode:
+    def forbid_self_dependency(self) -> Self:
         if self.id in self.dependencies:
             raise ValueError(f"Task '{self.id}' cannot depend on itself.")
         return self
@@ -163,7 +163,7 @@ class WBSModel(BaseModel):
     )
 
     @model_validator(mode="after")
-    def validate_task_graph_integrity(self) -> WBSModel:
+    def validate_task_graph_integrity(self) -> Self:
         ids = [t.id for t in self.tasks]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate task IDs detected in WBSModel.")
