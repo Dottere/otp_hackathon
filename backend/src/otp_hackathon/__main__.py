@@ -1,16 +1,12 @@
 from fastapi import FastAPI
 import uvicorn
 
+from .routes import health
+
 import os
 
 app = FastAPI()
-
-#def main() -> None:
-#    print("Hello from otp-hackathon!")
-
-@app.get("/api/")
-def read_root():
-    return {"talan": "mukodo"}
+app.include_router(health.router)
 
 def main() -> None:
     port = int(os.getenv("BACKEND_PORT"))
