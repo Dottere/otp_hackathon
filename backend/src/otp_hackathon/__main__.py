@@ -1,12 +1,13 @@
-from fastapi import FastAPI
+import os
+
 import uvicorn
+from fastapi import FastAPI
 
 from .routes import health
 
-import os
-
 app = FastAPI()
 app.include_router(health.router)
+
 
 def main() -> None:
     port = int(os.getenv("BACKEND_PORT"))
