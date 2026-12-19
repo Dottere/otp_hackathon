@@ -1,16 +1,32 @@
-# Global
+# Global / OS / Editors
 .vscode
-.env
+.DS_Store
+Thumbs.db
+*.log
+
+# Secrets
+.env*
+!.env.example
+
+# Data & Models
 data/raw/
+*.db
 *.sql
+!init.sql
+*.sqlite*
 *.parquet
 *.gguf
 *.onnx
 
 # Backend
 __pycache__/
+*.py[cod]
 .venv
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/    
 
 # Frontend
 node_modules/
 dist/
+.vite/
