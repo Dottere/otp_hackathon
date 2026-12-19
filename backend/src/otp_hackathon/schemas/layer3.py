@@ -180,6 +180,15 @@ class EstimationResult(BaseModel):
     makespan_summary: MakespanSummary
     voi_questions: list[VoiQuestion] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    checklist_applied: str | None = Field(
+        default=None,
+        description="Name/version of the banking/SDLC checklist used for hardening",
+    )
+    critic_summary: str | None = Field(
+        default=None,
+        max_length=1000,
+        description="Summary of missing NFR/QA/security gaps caught by the Pre-Mortem Critic",
+    )
     model_version: str = Field(min_length=1, max_length=64)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
