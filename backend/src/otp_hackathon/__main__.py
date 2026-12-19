@@ -1,5 +1,3 @@
-import os
-
 import uvicorn
 from fastapi import FastAPI
 
@@ -10,5 +8,4 @@ app.include_router(health.router, prefix="/api")
 
 
 def main() -> None:
-    port = int(os.getenv("BACKEND_PORT"))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=6969)
