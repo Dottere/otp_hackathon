@@ -10,6 +10,7 @@ COPY src/ ./src/
 
 RUN uv sync --frozen --no-dev
 
+ENV BACKEND_PORT=6969
 EXPOSE 6969
 
 CMD ["uv", "run", "--no-dev", "otp-hackathon"]
