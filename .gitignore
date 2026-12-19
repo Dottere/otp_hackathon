@@ -1,7 +1,11 @@
 # Global
 .vscode
 .env
-
+data/raw/
+*.sql
+*.parquet
+*.gguf
+*.onnx
 
 # Backend
 __pycache__/
