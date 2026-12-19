@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE ?? "";
+const API_BASE = "http://backend:6969";
 
 export const ALLOWED_EXTENSIONS = [".md", ".markdown", ".pdf"];
 export const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
