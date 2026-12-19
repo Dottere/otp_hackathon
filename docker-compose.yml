@@ -4,20 +4,19 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: hackathon_backend
-    ports: 
+    ports:
       - 6969:6969
-    env_file: 
+    env_file:
       - .env
     restart: unless-stopped
-  
-  # Won't work until ./frontend/Dockerfile gets populated
-  #frontend:
-  #  build:
-  #    context: ./frontend
-  #    dockerfile: Dockerfile
-  #  container_name: hackathon_frontend
-  #  ports: 
-  #    - 9999:9999
-  #  depends_on: 
-  #    - backend
-  #  restart: unless_stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hackathon_frontend
+    ports:
+      - 9999:9999
+    depends_on:
+      - backend
+    restart: unless-stopped
