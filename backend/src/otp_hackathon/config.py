@@ -1,7 +1,11 @@
 from functools import lru_cache
+from pathlib import PurePath
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+CONTAINER_ROOT: str = PurePath(__file__).root
 
 
 class Settings(BaseSettings):
@@ -12,7 +16,7 @@ class Settings(BaseSettings):
     # database_url: str
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=CONTAINER_ROOT + ".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
