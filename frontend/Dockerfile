@@ -10,9 +10,12 @@ RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ARG FRONTEND_PORT=9999
+ENV FRONTEND_PORT=${FRONTEND_PORT}
+
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-EXPOSE 9999
+EXPOSE ${FRONTEND_PORT}
 
 CMD ["nginx", "-g", "daemon off;"]

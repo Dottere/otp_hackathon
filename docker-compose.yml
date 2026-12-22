@@ -3,9 +3,11 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+      args:
+        BACKEND_PORT: ${BACKEND_PORT}
     container_name: hackathon_backend
     ports:
-      - 6969:6969
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
     env_file:
       - .env
     restart: unless-stopped
@@ -14,9 +16,14 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        FRONTEND_PORT: ${FRONTEND_PORT}
     container_name: hackathon_frontend
     ports:
-      - 9999:9999
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    environment:
+      FRONTEND_PORT: ${FRONTEND_PORT}
+      BACKEND_PORT: ${BACKEND_PORT}
     depends_on:
       - backend
     restart: unless-stopped
