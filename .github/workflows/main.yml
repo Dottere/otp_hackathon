@@ -143,6 +143,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Create .env from example
+        run: cp .env.example .env
+
       - name: Build Docker Compose stack
         run: docker compose build
 
