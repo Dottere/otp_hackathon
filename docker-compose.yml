@@ -10,6 +10,14 @@ services:
       - "${BACKEND_PORT}:${BACKEND_PORT}"
     env_file:
       - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+      database-migrations:
+        condition: service_completed_successfully
     restart: unless-stopped
 
   frontend:
@@ -27,3 +35,40 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: hackathon_database
+    env_file: .env
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-estigraph} -d ${POSTGRES_DB:-estigraph}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  
+  database-migrations:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        BACKEND_PORT: ${BACKEND_PORT}
+    container_name: hackathon_migrations
+    command: ["/app/.venv/bin/alembic", "upgrade", "head"]
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+volumes: 
+  pgdata:

@@ -48,10 +48,16 @@ cp .env.example .env
 *(Never commit `.env` or API keys to the repository.)*
 
 ### 2. Start Services with Docker Compose
-Start the stack (`PostgreSQL + pgvector`, backend/frontend containers):
+Start the full stack (`PostgreSQL 18 + pgvector`, backend, frontend) and automatically apply migrations:
 
 ```bash
 docker compose up --build -d
+```
+
+Verify the API and database connection:
+
+```bash
+curl http://localhost:${BACKEND_PORT:-6969}/api/health/db
 ```
 
 Rebuild only the frontend container after UI changes:
@@ -60,11 +66,36 @@ Rebuild only the frontend container after UI changes:
 docker compose up --build -d frontend
 ```
 
-### 3. Run Locally with `uv`
+### 3. Run Locally with `uv` (Database in Docker)
+Start only PostgreSQL 18 + `pgvector` in Docker (`docker/postgres/init.sql` bootstraps the `vector` extension and the `app`/`rag` schemas automatically on first start):
 
 ```bash
+docker compose up -d db
+```
+
+Then sync dependencies, apply Alembic migrations, and start the backend from `backend/`:
+
+```bash
+cd backend
+uv sync --dev
+uv run alembic upgrade head
 uv run otp-hackathon
 ```
+
+Run checks & tests (`test_db_integration.py` runs automatically when `db` is up):
+
+```bash
+cd backend
+uv run ruff check .
+uv run ruff format --check .
+uv run pyright src
+uv run pytest -v
+```
+
+## Documentation
+- [Database Architecture & ER Diagram](docs/database.md)
+- [Pydantic v2 Data Contracts](docs/schemas.md)
+- [System Invariants & Constraints](docs/invariants.md)
 
 ---
 
@@ -88,7 +119,7 @@ We follow a protected monorepo workflow:
 ## Project Status
 
 - [x] Architecture & subsystem contracts designed (Finals Top 10 proposal)
-- [x] Monorepo, Docker Compose & `PostgreSQL + pgvector` foundation
+- [x] Monorepo, Docker Compose, PostgreSQL 18 + pgvector & Alembic foundation
 - [ ] Layer 1: AI WBS Decomposer + Pre-Mortem Critic (`Pydantic v2`)
 - [ ] Layer 2: Hybrid RAG (`JOSSE` / `TAWOS`) + `MAPIE` CQR Calibrator
 - [ ] Layer 3: Deterministic `NetworkX` DAG + `CPM/RCPSP` + Correlated Monte Carlo + `VoI`
