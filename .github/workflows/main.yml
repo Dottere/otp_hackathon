@@ -33,12 +33,14 @@ jobs:
           filters: |
             backend:
               - 'backend/**'
+              - 'docker/postgres/init.sql'
             frontend:
               - 'frontend/**'
             docker:
               - 'docker-compose*.yml'
               - 'backend/Dockerfile*'
               - 'frontend/Dockerfile*'
+              - 'docker/postgres/init.sql'
 
   # 2. Secret scanning (~10 mp)
   security-check:
@@ -66,7 +68,7 @@ jobs:
 
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector:pg18
         env:
           POSTGRES_USER: ci_user
           POSTGRES_PASSWORD: ci_password
@@ -99,9 +101,25 @@ jobs:
       - name: Type check (pyright)
         run: uv run pyright src
 
+      - name: Bootstrap DB schemas & run Alembic migrations
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: ci_db
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
+        run: |
+          uv run python -c "import pathlib, psycopg; from otp_hackathon.core.config import get_settings; url = get_settings().database_url.set(drivername='postgresql').render_as_string(hide_password=False); conn = psycopg.connect(url, autocommit=True); conn.execute(pathlib.Path('../docker/postgres/init.sql').read_text(encoding='utf-8')); conn.close()"
+          uv run alembic upgrade head
+          uv run alembic check
+
       - name: Run pytest (fast & mocked LLM)
         env:
-          DATABASE_URL: postgresql://ci_user:ci_password@localhost:5432/ci_db
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: ci_db
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
           LLM_PROVIDER: mock
         run: uv run pytest -v -m "not slow"
 
