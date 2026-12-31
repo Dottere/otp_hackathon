@@ -40,7 +40,7 @@ jobs:
               - 'docker-compose*.yml'
               - 'backend/Dockerfile*'
               - 'frontend/Dockerfile*'
-              - 'docker/postgres/init.sql'
+              - 'docker/**'
 
   # 2. Secret scanning (~10 mp)
   security-check:

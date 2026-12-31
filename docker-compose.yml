@@ -3,8 +3,8 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-      args:
-        BACKEND_PORT: ${BACKEND_PORT}
+      additional_contexts:
+        docker-backend: ./docker/backend
     container_name: hackathon_backend
     ports:
       - "${BACKEND_PORT}:${BACKEND_PORT}"
@@ -16,8 +16,16 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      database-migrations:
-        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - 'import os, urllib.request; urllib.request.urlopen("http://127.0.0.1:" + os.environ.get("BACKEND_PORT", "6969") + "/api/health", timeout=3)'
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
     restart: unless-stopped
 
   frontend:
@@ -33,7 +41,8 @@ services:
       FRONTEND_PORT: ${FRONTEND_PORT}
       BACKEND_PORT: ${BACKEND_PORT}
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     restart: unless-stopped
 
   db:
@@ -51,24 +60,6 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
-  
-  database-migrations:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-      args:
-        BACKEND_PORT: ${BACKEND_PORT}
-    container_name: hackathon_migrations
-    command: ["/app/.venv/bin/alembic", "upgrade", "head"]
-    env_file:
-      - .env
-    environment:
-      POSTGRES_HOST: db
-      POSTGRES_PORT: 5432
-    depends_on:
-      db:
-        condition: service_healthy
-    restart: "no"
 
-volumes: 
+volumes:
   pgdata:

@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["backend/src/otp_hackathon/db/**","backend/alembic/**","docker/postgres/**","docker-compose.yml"]
+globs: ["backend/src/otp_hackathon/db/**","backend/alembic/**","docker/postgres/**","docker/backend/**","docker-compose.yml"]
 ---
 
 # Database, PG18 + pgvector & Alembic Conventions
@@ -15,7 +15,7 @@ globs: ["backend/src/otp_hackathon/db/**","backend/alembic/**","docker/postgres/
   - Never modify migrations already merged into `main`; always create a new revision (`uv run alembic revision --autogenerate -m "..."`).
   - Inspect generated files for destructive rename diffs (`drop_column`/`add_column` → `alter_column`) and remove unused `import pgvector.sqlalchemy` (`ruff` `F401`) when no vector column changes.
   - Run `uv run ruff check --fix . && uv run ruff format . && uv run alembic upgrade head && uv run alembic check` (CI fails on schema drift).
-  - Keep `docker-compose.yml` startup chain: `db (service_healthy)` → `database-migrations (service_completed_successfully)` → `backend`.
+  - Keep `docker-compose.yml` startup chain: `db (service_healthy)` → `backend (service_healthy)` → `frontend`, with `docker/backend/entrypoint.sh` running `alembic upgrade head` before starting Uvicorn (toggleable via `RUN_MIGRATIONS`).
 - **ORM model conventions:**
   - Use PG18 native `uuidv7()` primary keys (`UUIDv7PK`).
   - Never use mutable `{}` or `[]` defaults on `JSONB` columns; use `default=dict`/`default=list` with explicit `server_default=text("'{}'::jsonb")` / `text("'[]'::jsonb")`.

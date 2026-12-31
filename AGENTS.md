@@ -14,7 +14,7 @@
 ├── backend/
 │   ├── alembic/                # 2-schema migrations (managed: app, rag)
 │   ├── alembic.ini
-│   ├── Dockerfile              # Copies src/, alembic.ini, alembic/
+│   ├── Dockerfile              # Copies src/, alembic.ini, alembic/, entrypoint.sh
 │   ├── pyproject.toml          # Python 3.14+, uv_build src-layout
 │   ├── src/otp_hackathon/
 │   │   ├── __main__.py         # FastAPI app & uvicorn entrypoint
@@ -23,8 +23,10 @@
 │   │   ├── routes/health.py    # GET /api/health, GET /api/health/db
 │   │   └── schemas/            # Canonical Pydantic v2 contracts (inputs, layer1–3)
 │   └── tests/                  # test_schemas.py, test_db_models.py, test_db_integration.py
-├── docker/postgres/init.sql    # Bootstrap ONLY (vector ext + app/rag schemas)
-├── docker-compose.yml          # db (pg18) -> database-migrations -> backend -> frontend
+├── docker/
+│   ├── backend/entrypoint.sh   # Auto-runs alembic upgrade head (RUN_MIGRATIONS)
+│   └── postgres/init.sql       # Bootstrap ONLY (vector ext + app/rag schemas)
+├── docker-compose.yml          # db (pg18) -> backend (healthy) -> frontend
 ├── docs/                       # database.md, schemas.md, invariants.md, status.md
 ├── frontend/                   # Vue 3 + Vite 6 + Tailwind v4 + ESLint 9
 │   ├── nginx.conf              # Proxies /api/ -> http://backend:${BACKEND_PORT}
@@ -39,7 +41,7 @@
 # 1. Environment (never commit .env; Gitleaks runs in CI)
 cp .env.example .env
 
-# 2. Docker stack (auto-runs database-migrations before backend starts)
+# 2. Docker stack (backend entrypoint auto-runs Alembic migrations)
 docker compose up --build -d
 docker compose up -d db          # PostgreSQL 18 + pgvector only
 
