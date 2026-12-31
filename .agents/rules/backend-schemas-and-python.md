@@ -1,7 +1,6 @@
 ---
 trigger: glob
-globs:
-  - "backend/**/*.py"
+globs: ["backend/**/*.py"]
 ---
 
 # Backend Python, FastAPI & Pydantic v2 Conventions

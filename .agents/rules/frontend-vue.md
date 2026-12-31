@@ -1,7 +1,6 @@
 ---
 trigger: glob
-globs:
-  - "frontend/**"
+globs: ["frontend/**"]
 ---
 
 # Frontend (Vue 3 + Vite + Tailwind) Conventions
