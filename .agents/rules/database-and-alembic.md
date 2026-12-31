@@ -1,10 +1,6 @@
 ---
 trigger: glob
-globs:
-  - "backend/src/otp_hackathon/db/**"
-  - "backend/alembic/**"
-  - "docker/postgres/**"
-  - "docker-compose.yml"
+globs: ["backend/src/otp_hackathon/db/**","backend/alembic/**","docker/postgres/**","docker-compose.yml"]
 ---
 
 # Database, PG18 + pgvector & Alembic Conventions
