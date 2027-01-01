@@ -44,7 +44,7 @@ Deep references: @docs/schemas.md · @docs/database.md · @docs/invariants.md
 - [ ] WBS Decomposer (role-aware, no hour estimates) + Pre-Mortem Critic + `rag.checklists` seed data.
 
 ### Layer 2 — Hybrid RAG + Statistical Calibration
-- [ ] Check Python 3.14 wheel compatibility for ML deps (`numpy`, `scipy`, `scikit-learn`, `lightgbm`, `mapie`, `joblib`, `httpx`).
+- [ ] Verify Python 3.13 wheel compatibility and add ML deps (`numpy`, `scipy`, `scikit-learn`, `lightgbm`, `mapie`, `joblib`, `httpx`).
 - [ ] Idempotent `JOSSE` + filtered `TAWOS` ingest script (IQR outlier flag, leakage-free `train`/`cal`/`test` split, local `BAAI/bge-m3` 1024d embeddings).
 - [ ] Hybrid retriever (HNSW cosine + `'english'` FTS + RRF, `WHERE split = 'train' AND is_outlier = FALSE`).
 - [ ] Feature extractor + `log1p` LightGBM/Ridge + `MAPIE` CQR (3 quantiles, cold-start fallback, `O <= M <= P` clamping).

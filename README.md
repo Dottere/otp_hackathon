@@ -2,7 +2,7 @@
 
 [![CodeQL](https://github.com/Dottere/otp_hackathon/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/Dottere/otp_hackathon/actions/workflows/github-code-scanning/codeql)
 [![CI](https://github.com/Dottere/otp_hackathon/actions/workflows/main.yml/badge.svg)](https://github.com/Dottere/otp_hackathon/actions/workflows/main.yml)
-![Python](https://img.shields.io/badge/Python-3.14+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9?style=flat-square&logo=uv&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
