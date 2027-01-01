@@ -24,7 +24,7 @@ Deep references: @docs/schemas.md · @docs/database.md · @docs/invariants.md
 
 - [x] Monorepo, branch protection, GitHub Actions CI (`ruff`, `pyright`, `pytest`, ESLint, Vite build, Docker smoke build), PR-title check, Gitleaks, non-blocking CodeQL.
 - [x] Pydantic v2 contracts (`backend/src/otp_hackathon/schemas/`) + unit tests (`backend/tests/test_schemas.py`).
-- [x] PostgreSQL 18 + `pgvector` Docker Compose (`db` → `database-migrations` → `backend` → `frontend`), minimal `docker/postgres/init.sql`, sync SQLAlchemy 2.0 ORM models (`app` & `rag`), 2-schema Alembic + initial migration (`7c0525f165ea`), `GET /api/health/db`, ER docs (`docs/database.md`), DB unit & integration tests (PR `#14`).
+- [x] PostgreSQL 18 + `pgvector` Docker Compose (`db` → `backend` with entrypoint auto-migrations → `frontend`), minimal `docker/postgres/init.sql`, sync SQLAlchemy 2.0 ORM models (`app` & `rag`), 2-schema Alembic + initial migration (`7c0525f165ea`), `GET /api/health/db`, ER docs (`docs/database.md`), DB unit & integration tests (PR `#14`).
 - [x] Basic Vue 3 spec-upload form skeleton (`frontend/src/components/{SpecInputForm,WbsResultView}.vue`).
 - [x] AI context files (`AGENTS.md`, `.agents/rules/*.md`, `docs/status.md`).
 

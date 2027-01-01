@@ -1,7 +1,6 @@
 FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim
 
-ARG BACKEND_PORT=6969
-ENV BACKEND_PORT=${BACKEND_PORT}
+ENV BACKEND_PORT=6969
 
 WORKDIR /app
 
@@ -15,6 +14,9 @@ COPY alembic/ ./alembic/
 
 RUN uv sync --frozen --no-dev
 
+COPY --from=docker-backend --chmod=755 entrypoint.sh /app/entrypoint.sh
+
 EXPOSE ${BACKEND_PORT}
 
+ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["/app/.venv/bin/otp-hackathon"]

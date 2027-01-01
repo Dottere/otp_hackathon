@@ -48,10 +48,16 @@ cp .env.example .env
 *(Never commit `.env` or API keys to the repository.)*
 
 ### 2. Start Services with Docker Compose
-Start the full stack (`PostgreSQL 18 + pgvector`, backend, frontend) and automatically apply migrations:
+Start the full stack (`db` → `backend` → `frontend`):
 
 ```bash
 docker compose up --build -d
+```
+
+On startup, the `backend` container runs `docker/backend/entrypoint.sh`, which applies pending Alembic migrations (`alembic upgrade head`) before launching Uvicorn, and `frontend` waits until `backend` passes its `/api/health` healthcheck. To skip migrations (e.g., for one-off commands), set `RUN_MIGRATIONS=false`:
+
+```bash
+docker compose run --rm -e RUN_MIGRATIONS=false backend /app/.venv/bin/python --version
 ```
 
 Verify the API and database connection:
