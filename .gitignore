@@ -1,5 +1,6 @@
 # Global / OS / Editors
-.vscode
+.vscode/
+.zed/
 .DS_Store
 Thumbs.db
 *.log
@@ -24,7 +25,7 @@ __pycache__/
 .venv
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/    
+.mypy_cache/
 
 # Frontend
 node_modules/

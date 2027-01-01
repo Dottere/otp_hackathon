@@ -7,7 +7,7 @@ authors = [
     { name = "Vadász Zsolt", email = "zsolt_vadasz@protonmail.com"},
     { name = "Tran Duy Dat", email = "dtranduy2@gmail.com"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",

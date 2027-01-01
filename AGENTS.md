@@ -15,7 +15,7 @@
 │   ├── alembic/                # 2-schema migrations (managed: app, rag)
 │   ├── alembic.ini
 │   ├── Dockerfile              # Copies src/, alembic.ini, alembic/, entrypoint.sh
-│   ├── pyproject.toml          # Python 3.14+, uv_build src-layout
+│   ├── pyproject.toml          # Python 3.13, uv_build src-layout
 │   ├── src/otp_hackathon/
 │   │   ├── __main__.py         # FastAPI app & uvicorn entrypoint
 │   │   ├── core/config.py      # Pydantic Settings (POSTGRES_*, SecretStr)
